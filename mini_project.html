@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoNex Travel</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+      border-radius: 0 0 20px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #fff;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ffb84d;
+      text-shadow: 0 0 8px #ffb84d;
+    }
+
+    /* Mobile menu toggle */
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .bar {
+      height: 3px;
+      width: 25px;
+      background-color: white;
+      margin: 4px 0;
+      transition: 0.3s;
+    }
+
+    .logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.gn-box {
+  background: linear-gradient(135deg, #4d6eff, #fb80ff);
+  color: #222;
+  font-weight: 700;
+  font-size: 1.2rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 0 10px rgba(255, 220, 100, 0.6);
+  letter-spacing: 1px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gn-box:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(255, 230, 120, 0.9);
+}
+
+.brand-name {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #fff;
+  letter-spacing: 0.8px;
+}
+
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.1), transparent);
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+
+    .hero p {
+      color: #eef;
+      font-size: 1rem;
+      margin-bottom: 40px;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      width: 90%;
+      margin: 0 auto 60px auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card .details {
+      padding: 20px;
+    }
+
+    .card .details h3 {
+      margin: 0 0 10px;
+      color: #fff;
+    }
+
+    .card .details p {
+      font-size: 0.9rem;
+      color: #ddd;
+      margin-bottom: 15px;
+    }
+
+    .card .details button {
+      background: #ffb84d;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      color: #222;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .card .details button:hover {
+      background: #ffe680;
+      box-shadow: 0 0 15px #ffe680;
+    }
+
+    /* LOGIN MODAL */
+    .login-modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+    }
+
+    .login-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      color: #fff;
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.3);
+      width: 320px;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #fff;
+    }
+
+    .login-box input {
+      width: 80%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .login-box button {
+      margin-top: 15px;
+      background: #ffb84d;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 25px;
+      color: #222;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #ffe680;
+      box-shadow: 0 0 15px #ffe680;
+    }
+
+    .close-login {
+      margin-top: 15px;
+      cursor: pointer;
+      color: #ccc;
+      transition: 0.3s;
+    }
+
+    .close-login:hover {
+      color: #fff;
+      text-shadow: 0 0 10px #fff;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      header {
+        padding: 15px 30px;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      nav {
+        position: absolute;
+        top: 80px;
+        right: 0;
+        background: rgba(0,0,0,0.8);
+        flex-direction: column;
+        width: 200px;
+        display: none;
+        border-radius: 10px;
+        text-align: center;
+      }
+      nav a {
+        margin: 15px 0;
+        display: block;
+      }
+      .menu-toggle {
+        display: flex;
+      }
+      nav.active {
+        display: flex;
+      }
+      .hero h2 {
+        font-size: 1.8rem;
+      }
+      .hero p {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-box {
+        width: 85%;
+        padding: 30px 20px;
+      }
+      .hero h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+  <div class="gn-box">GN</div>
+  <h1 class="brand-name">GoNex</h1>
+</div>
+    <div class="menu-toggle" id="mobile-menu">
+      <div class="bar"></div>
+      <div class="bar"></div>
+      <div class="bar"></div>
+    </div>
+    <nav id="navbar">
+      <a href="#">Home</a>
+      <a href="#">Destinations</a>
+      <a href="#">Hotels</a>
+      <a href="#">Car Rentals</a>
+      <a href="#" id="login-btn">Login</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Travel Smarter with GoNex</h2>
+    <p>Find exclusive deals, discover hidden gems, and plan your perfect trip — all in one place.</p>
+  </section>
+
+  <section class="card-container">
+    <div class="card">
+      <img src="Lead-Paris-view-point.jpg" alt="Hotel">
+      <div class="details">
+        <h3>Parisian Dream</h3>
+        <p>$190/night · Free Breakfast · 2 Guests</p>
+        <button>Book Now</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="best-hotel-bali.jpeg" alt="Hotel">
+      <div class="details">
+        <h3>Bali Serenity Resort</h3>
+        <p>$150/night · Ocean View · 4 Guests</p>
+        <button>Book Now</button>
+      </div>
+    </div>
+    <div class="card">
+      <img src="nycitineraryfeature.jpg" alt="Hotel">
+      <div class="details">
+        <h3>Skyline Stay NYC</h3>
+        <p>$210/night · City View · 3 Guests</p>
+        <button>Book Now</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="login-modal" id="login-modal">
+    <div class="login-box">
+      <h2>Login</h2>
+      <input type="text" id="username" placeholder="Username" />
+      <input type="password" id="password" placeholder="Password" />
+      <button id="login-submit">Login</button>
+      <p class="close-login" id="close-login">Close</p>
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const mobileMenu = document.getElementById('mobile-menu');
+    const nav = document.getElementById('navbar');
+    mobileMenu.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    // Login modal logic
+    const loginBtn = document.getElementById('login-btn');
+    const loginModal = document.getElementById('login-modal');
+    const closeLogin = document.getElementById('close-login');
+    const loginSubmit = document.getElementById('login-submit');
+
+    loginBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      loginModal.style.display = 'flex';
+      nav.classList.remove('active');
+    });
+
+    closeLogin.addEventListener('click', () => {
+      loginModal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === loginModal) {
+        loginModal.style.display = 'none';
+      }
+    });
+
+    loginSubmit.addEventListener('click', () => {
+      const username = document.getElementById('username').value.trim();
+      if (!username) {
+        alert('Please enter a username');
+        return;
+      }
+      alert(`Welcome back, ${username}!`);
+      loginModal.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
